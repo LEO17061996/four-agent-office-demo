@@ -1,0 +1,13 @@
+{
+  "name": "agent-reminder-engine",
+  "version": "0.1.0",
+  "description": "Sends agent reminders, overdue follow-up, approval requests and a daily summary to Telegram.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test --test-reporter=spec test/*.test.js",
+    "drill": "node test/drill.js"
+  }
+}

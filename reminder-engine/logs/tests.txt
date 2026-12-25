@@ -1,0 +1,35 @@
+
+> agent-reminder-engine@0.1.0 test
+> node --test --test-reporter=spec test/*.test.js
+
+✔ a personal reminder goes out at its time, once (69.245104ms)
+✔ a daily reminder stays at 09:00 when the clocks change (14.660982ms)
+✔ a deadline gives a warning, then overdue follow-up, up to its limit (22.125693ms)
+✔ a finished task stops its reminders and is reported once (12.371821ms)
+✔ a moved deadline starts the reminders over (15.989485ms)
+✔ a failed send is tried again and only then marked sent (18.753991ms)
+✔ "too many requests" holds every message for as long as Telegram asks (13.589482ms)
+✔ a message Telegram refuses for good is not retried and does not block others (11.899138ms)
+✔ when the answer is lost, the second copy says it may be a repeat (14.287911ms)
+✔ a message held up by an outage says what time it is from (15.425186ms)
+✔ two ticks at the same moment send one message (8.020882ms)
+✔ after a long gap: one overdue message, one late reminder, no burst (13.632682ms)
+✔ an approval takes one answer, only from the owner's chat (17.701672ms)
+✔ an unanswered approval is asked again, up to its limit (21.444886ms)
+✔ the daily summary goes out once and lists the day (17.505893ms)
+✔ a second engine on the same data folder is refused (2.249187ms)
+✔ a damaged state file stops the engine and names the backups (2.254168ms)
+✔ bad input is refused (1.604217ms)
+✔ kill -9 before a reminder is due: it goes out after the restart, once (3112.908816ms)
+✔ kill -9 while Telegram is failing: the retry carries on after the restart (2563.687869ms)
+✔ kill -9 between delivery and the answer: sent again with a note, never lost (242.924901ms)
+✔ a press on Approve reaches the agent through the local API (174.137158ms)
+✔ Telegram unreachable: nothing is lost, and it goes out when it is back (881.629906ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7104.999511

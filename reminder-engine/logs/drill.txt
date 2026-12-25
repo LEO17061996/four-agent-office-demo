@@ -1,0 +1,44 @@
+  0.0s  drill     engine starts, summary set for 18:59 UTC
+  0.1s  engine    ready {"port":39675,"pid":12899}
+  0.1s  drill     a task due in 3 s with a warning 2 s before, a reminder due in 6 s, a problem and an approval
+  0.2s  telegram  answers 502, nothing delivered: Problem: One shop blocks the price check / Reported by Market Research
+  0.2s  engine    failed {"key":"problem:p3","attempt":1,"error":"sendMessage: 502 Bad Gateway","retryInMs":200}
+  0.2s  telegram  answers 429, wait 1 s: Approval needed: Send the intro email to 3 leads? / Asked by Business Development
+  0.2s  engine    failed {"key":"approval:a4","attempt":1,"error":"sendMessage: 429 Too Many Requests","retryInMs":1000}
+  1.3s  telegram  delivered: Problem: One shop blocks the price check / Reported by Market Research
+  1.3s  engine    sent {"key":"problem:p3","attempt":2}
+  1.3s  telegram  delivered: Approval needed: Send the intro email to 3 leads? / Asked by Business Development
+  1.3s  engine    sent {"key":"approval:a4","attempt":2}
+  1.3s  telegram  delivered: Due 18:58: Product page copy / Marketing & Ecommerce
+  1.3s  engine    sent {"key":"due:t1:0.03333333333333333","attempt":1}
+  3.2s  telegram  delivered: Overdue since 18:58: Product page copy / Marketing & Ecommerce, still open
+  3.2s  engine    sent {"key":"overdue:t1:1","attempt":1}
+  4.7s  drill     KILL -9. The reminder falls due while nothing is running
+  7.7s  drill     engine starts again
+  7.8s  telegram  delivered: Overdue since 18:58: Product page copy / Marketing & Ecommerce, still open
+  7.8s  engine    sent {"key":"overdue:t1:2","attempt":1}
+  7.8s  telegram  delivered: Reminder: Call the supplier
+  7.8s  engine    sent {"key":"reminder:r2:1798225130794","attempt":1}
+  7.8s  engine    ready {"port":40407,"pid":13004}
+  7.8s  drill     the owner presses Approve, then Reject by mistake
+  7.8s  engine    answered {"approval":"a4","status":"approved"}
+  7.8s  drill     the agent asks and gets: approved. The owner saw: Approved Already approved.
+  7.8s  drill     the task is finished late, and Telegram takes the message but the answer is lost
+  7.8s  telegram  delivered, but no answer sent back: Done: Product page copy / Marketing & Ecommerce: 6 product pages written
+  7.9s  drill     KILL -9 before the engine can know it was delivered
+  7.9s  engine    recovered {"key":"done:t1"}
+  7.9s  telegram  delivered: Done: Product page copy / Marketing & Ecommerce: 6 product pages written / (You may have this one already. The connection dropped while it was being sent.)
+  7.9s  engine    sent {"key":"done:t1","attempt":2}
+  8.0s  engine    ready {"port":37019,"pid":13012}
+  8.0s  drill     waiting for the summary
+ 15.4s  telegram  delivered: Summary for 2026-12-25 /  / Done today (1) / - Product page copy (Marketing & Ecommerce) /  / Problems today (1) / - One shop blocks the price check (Market Research)
+ 15.4s  engine    sent {"key":"summary:2026-12-25","attempt":1}
+ 17.0s  drill     engine stopped. Outbox: problem:p3=sent, approval:a4=sent, due:t1:0.03333333333333333=sent, overdue:t1:1=sent, overdue:t1:2=sent, reminder:r2:1798225130794=sent, done:t1=sent, summary:2026-12-25=sent
+ 17.0s  drill     copies of each message that reached the owner:
+ 17.0s  drill       1 x Problem: One shop blocks the price check
+ 17.0s  drill       1 x Approval needed: Send the intro email to 3 leads?
+ 17.0s  drill       1 x Due 18:58: Product page copy
+ 17.0s  drill       2 x Overdue since 18:58: Product page copy
+ 17.0s  drill       1 x Reminder: Call the supplier
+ 17.0s  drill       2 x Done: Product page copy
+ 17.0s  drill       1 x Summary for 2026-12-25
